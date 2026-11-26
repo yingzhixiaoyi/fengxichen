@@ -145,7 +145,8 @@ onUnmounted(() => {
 .family-sheet {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  /* 须高于 AppTabBar（z-index: 100），否则末项会被底栏挡住 */
+  z-index: 200;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -167,6 +168,8 @@ onUnmounted(() => {
   background: #fffaf3;
   border-radius: 16px 16px 0 0;
   box-shadow: 0 -8px 28px rgba(60, 40, 20, 0.18);
+  /* 避开底部手势条；弹层已盖住底栏，不必再为底栏留空 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .family-sheet__head {
   flex-shrink: 0;
@@ -191,9 +194,10 @@ onUnmounted(() => {
 .family-sheet__list {
   list-style: none;
   margin: 0;
-  padding: 8px 10px 20px;
+  padding: 8px 10px 24px;
   overflow: auto;
   overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .family-sheet__item {
   width: 100%;
