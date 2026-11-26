@@ -168,7 +168,11 @@ function selectPerson(id: string) {
           />
         </main>
 
-        <PersonCard :person="selectedPerson" class="detail-pane" />
+        <PersonCard
+          :person="selectedPerson"
+          :people-by-id="peopleById"
+          class="detail-pane"
+        />
       </div>
     </template>
   </div>

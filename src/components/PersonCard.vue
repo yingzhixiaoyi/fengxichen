@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import type { Person } from '../types/genealogy'
 import PhotoSlot from './PhotoSlot.vue'
 import { displayFamilyName } from '../utils/displayName'
+import { buildKinshipFields } from '../utils/kinshipFields'
 import { lineageRelationLines } from '../utils/lineageRelation'
 import { buildNameListFields } from '../utils/parseNameList'
 
 const props = defineProps<{
   person: Person | null
+  peopleById?: Map<string, Person>
 }>()
 
 /**
@@ -54,12 +56,18 @@ function formatResume(text: string): string {
 
 const nameFields = computed(() => {
   if (!props.person) return []
-  if (!props.person.nameList && !props.person.resume) return []
-  return buildNameListFields(
-    props.person.nameList || props.person.name,
-    props.person.name,
-    props.person.resume,
-  )
+  const kinship = props.peopleById
+    ? buildKinshipFields(props.person, props.peopleById)
+    : []
+  const personal =
+    props.person.nameList || props.person.resume
+      ? buildNameListFields(
+          props.person.nameList || props.person.name,
+          props.person.name,
+          props.person.resume,
+        )
+      : []
+  return [...kinship, ...personal]
 })
 
 const lineageLines = computed(() =>
@@ -209,7 +217,7 @@ const lineageLines = computed(() =>
 }
 .name-list__row {
   display: grid;
-  grid-template-columns: 3em 1fr;
+  grid-template-columns: 3.2em 1fr;
   gap: 10px;
   align-items: baseline;
 }
