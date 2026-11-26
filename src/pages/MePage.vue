@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import BrandMark from '../components/BrandMark.vue'
 import { useToast } from '../composables/useToast'
 
 const { show } = useToast()
 const assetBase = import.meta.env.BASE_URL || './'
-const logoUrl = `${assetBase}favicon.svg`
+const logoUrl = `${assetBase}brand-icon.jpg`
 
 const entries = [
   { id: 'profile', label: '个人资料' },
@@ -36,6 +37,9 @@ function onEntry() {
         </button>
       </li>
     </ul>
+
+    <!-- 手机红框：菜单下方品牌图；PC 由侧栏左下角展示 -->
+    <BrandMark class="me-page__brand" variant="floor" />
   </div>
 </template>
 
@@ -55,8 +59,6 @@ function onEntry() {
 .profile__avatar {
   width: 56px;
   height: 56px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #e0d3c2;
   background: #e8e0d4;
 }
 .profile h1 {
@@ -98,5 +100,10 @@ function onEntry() {
   color: #b09a80;
   font-size: 18px;
   line-height: 1;
+}
+@media (min-width: 901px) {
+  .me-page__brand {
+    display: none;
+  }
 }
 </style>

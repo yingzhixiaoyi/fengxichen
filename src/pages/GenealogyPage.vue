@@ -10,7 +10,7 @@ import type { Person } from '../types/genealogy'
 import { displayFamilyName } from '../utils/displayName'
 
 const assetBase = import.meta.env.BASE_URL || './'
-const logoUrl = `${assetBase}favicon.svg`
+const logoUrl = `${assetBase}brand-icon.jpg`
 
 const {
   data,
@@ -204,7 +204,6 @@ function selectPerson(id: string) {
   flex-shrink: 0;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
   box-shadow: 0 0 0 1px #e0d3c2;
 }
 .topbar__titles {

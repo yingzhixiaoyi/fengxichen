@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import BrandMark from '../components/BrandMark.vue'
 import { mockVotes, voteIntro } from '../mock/votes'
 import { useToast } from '../composables/useToast'
 
@@ -16,8 +17,11 @@ function onCreateVote() {
 <template>
   <div class="vote-page">
     <header class="page-head">
-      <h1>投票</h1>
-      <p>族务共议</p>
+      <BrandMark class="page-head__mark" />
+      <div class="page-head__text">
+        <h1>投票</h1>
+        <p>族务共议</p>
+      </div>
     </header>
 
     <button type="button" class="create-btn" @click="onCreateVote">发起投票</button>
@@ -86,7 +90,13 @@ function onCreateVote() {
   margin: 0 auto;
 }
 .page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 14px;
+}
+.page-head__text {
+  min-width: 0;
 }
 .page-head h1 {
   margin: 0;
@@ -97,6 +107,11 @@ function onCreateVote() {
   margin: 4px 0 0;
   color: #8a7760;
   font-size: 13px;
+}
+@media (min-width: 901px) {
+  .page-head__mark {
+    display: none;
+  }
 }
 
 .create-btn {

@@ -129,7 +129,10 @@ const lineageLines = computed(() =>
         <p v-else class="person-card__hint">尚无嘱托</p>
       </section>
     </template>
-    <p v-else class="person-card__empty">选择左侧人物查看详情</p>
+    <p v-else class="person-card__empty">
+      <span class="person-card__empty-mobile">选择上侧人物查看详情</span>
+      <span class="person-card__empty-desktop">选择左侧人物查看详情</span>
+    </p>
   </aside>
 </template>
 
@@ -252,5 +255,16 @@ const lineageLines = computed(() =>
   margin-top: 40%;
   text-align: center;
   color: #9a8570;
+}
+.person-card__empty-desktop {
+  display: none;
+}
+@media (min-width: 901px) {
+  .person-card__empty-mobile {
+    display: none;
+  }
+  .person-card__empty-desktop {
+    display: inline;
+  }
 }
 </style>

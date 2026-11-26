@@ -2,6 +2,9 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { homeBanners, homeHotEvents, homePastEvents } from '../mock/home'
 
+const assetBase = import.meta.env.BASE_URL || './'
+const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
+
 const active = ref(0)
 let timer: ReturnType<typeof setInterval> | null = null
 
@@ -23,8 +26,18 @@ function go(index: number) {
 <template>
   <div class="home-page">
     <header class="page-head">
-      <h1>峰溪陈氏</h1>
-      <p>义门一脉 · 宗族动态</p>
+      <img
+        class="page-head__brand"
+        :src="brandUrl"
+        alt="峰溪陈氏"
+        width="48"
+        height="48"
+        decoding="async"
+      />
+      <div class="page-head__text">
+        <h1>峰溪陈氏</h1>
+        <p>义门一脉 · 宗族动态</p>
+      </div>
     </header>
 
     <section class="banner" aria-label="轮播图">
@@ -94,7 +107,20 @@ function go(index: number) {
   margin: 0 auto;
 }
 .page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 14px;
+}
+.page-head__brand {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+.page-head__text {
+  min-width: 0;
 }
 .page-head h1 {
   margin: 0;

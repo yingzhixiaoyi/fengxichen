@@ -18,6 +18,7 @@ const tabs: { id: AppTab; label: string; icon: string }[] = [
 
 const assetBase = import.meta.env.BASE_URL || './'
 const logoUrl = `${assetBase}favicon.svg`
+const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
 </script>
 
 <template>
@@ -61,6 +62,11 @@ const logoUrl = `${assetBase}favicon.svg`
         <span class="tab-bar__label">{{ tab.label }}</span>
       </button>
     </div>
+
+    <!-- PC：品牌图固定在侧栏左下角 -->
+    <div class="tab-bar__foot" aria-hidden="true">
+      <img class="tab-bar__brand-icon" :src="brandUrl" width="120" height="120" alt="" decoding="async" />
+    </div>
   </nav>
 </template>
 
@@ -79,7 +85,8 @@ const logoUrl = `${assetBase}favicon.svg`
   background: #fffaf3;
   box-shadow: 0 -4px 16px rgba(44, 36, 24, 0.04);
 }
-.tab-bar__brand {
+.tab-bar__brand,
+.tab-bar__foot {
   display: none;
 }
 .tab-bar__items {
@@ -136,6 +143,18 @@ const logoUrl = `${assetBase}favicon.svg`
     padding: 4px 8px 18px;
     margin-bottom: 4px;
     border-bottom: 1px solid #e0d3c2;
+  }
+  .tab-bar__foot {
+    display: block;
+    margin-top: auto;
+    padding: 16px 8px 4px;
+  }
+  .tab-bar__brand-icon {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    object-fit: contain;
   }
   .tab-bar__logo {
     width: 28px;
