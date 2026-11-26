@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import type { PersonTreeNode } from '../types/genealogy'
 import PhotoSlot from './PhotoSlot.vue'
+import { smallName } from '../utils/kinshipFields'
 
 const props = defineProps<{
   node: PersonTreeNode
@@ -28,6 +29,13 @@ watch(
 )
 
 const hasChildren = () => props.node.children.length > 0
+
+/** 谱名后括号附小名（字），如 【32】世炅（陈俊） */
+const displayCaption = computed(() => {
+  const base = props.node.person.caption || props.node.person.name
+  const xiao = smallName(props.node.person)
+  return xiao ? `${base}（${xiao}）` : base
+})
 </script>
 
 <template>
@@ -54,7 +62,7 @@ const hasChildren = () => props.node.children.length > 0
         size="sm"
       />
       <div class="tree-node__text">
-        <span class="tree-node__name">{{ node.person.caption || node.person.name }}</span>
+        <span class="tree-node__name">{{ displayCaption }}</span>
         <span v-if="node.person.alias" class="tree-node__alias">{{ node.person.alias }}</span>
       </div>
       <span v-if="hasChildren()" class="tree-node__count">{{ node.children.length }}</span>

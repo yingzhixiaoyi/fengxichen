@@ -13,7 +13,7 @@ function siblingsOf(parentId: string, peopleById: Map<string, Person>): Person[]
 }
 
 /** 小名：优先取名录「字」，其次「名」 */
-function smallName(person: Person): string {
+export function smallName(person: Person): string {
   const fields = parseNameList(person.nameList || person.name, person.name)
   const zi = fields.find((f) => f.label === '字' && f.value)?.value?.trim()
   if (zi && zi !== person.name) return zi
