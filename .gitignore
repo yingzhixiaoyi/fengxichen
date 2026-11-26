@@ -27,3 +27,6 @@ dist-ssr
 .env
 .env.*
 scripts/.credentials*
+
+# local scratch / generated exports
+tmp/
