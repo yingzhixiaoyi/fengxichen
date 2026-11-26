@@ -1,0 +1,28 @@
+{
+  "name": "fengxi-chen-zupu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:pre": "vue-tsc -b && vite build",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview",
+    "data:build": "node scripts/build-genealogy.mjs",
+    "deploy:test": "node scripts/deploy.mjs test"
+  },
+  "dependencies": {
+    "vue": "^3.5.44"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vue/tsconfig": "^0.9.1",
+    "node-ssh": "14.0.0",
+    "terser": "^5.51.4",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.6",
+    "vue-tsc": "^3.3.14"
+  },
+  "description": "南昌庄江西樟树峰溪陈氏族谱 · 静态可托管单机版"
+}

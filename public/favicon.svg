@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="义门陈 · 峰溪陈">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="2" x2="54" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbf6ee"/>
+      <stop offset="1" stop-color="#e7d8c2"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="32" cy="32" r="30" fill="url(#bg)" stroke="#5f4a2f" stroke-width="2"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#c2ad93" stroke-width="0.9"/>
+
+  <!-- 义门门楣 -->
+  <path d="M19 15.8h26" stroke="#5f4a2f" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M21 15.8v3.4M43 15.8v3.4M23.2 19.2h17.6" stroke="#5f4a2f" stroke-width="1.35" stroke-linecap="round"/>
+
+  <!-- 上弧：义门陈 -->
+  <path id="topArc" d="M14.5 28.5a19 19 0 0 1 35 0" fill="none"/>
+  <text font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="6.2" fill="#6b542e" letter-spacing="1.2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">义门陈</textPath>
+  </text>
+
+  <!-- 峰 -->
+  <path
+    d="M15 34.2l6.6-7.6 4.7 5.1 5.3-7.2 5 6.6 5.4-4.8 6.5 7.9"
+    fill="none"
+    stroke="#8b7355"
+    stroke-width="1.45"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- 溪 -->
+  <path
+    d="M16.5 37.8c3-1.2 5.3-1.2 8.3 0s5.3 1.2 8.3 0 5.3-1.2 8.3 0 5.3 1.2 8.3 0"
+    fill="none"
+    stroke="#9a8570"
+    stroke-width="1.15"
+    stroke-linecap="round"
+  />
+
+  <!-- 陈 -->
+  <text
+    x="32"
+    y="50"
+    text-anchor="middle"
+    font-family="Songti SC, STSong, Noto Serif SC, serif"
+    font-size="13.5"
+    font-weight="700"
+    fill="#2c2418"
+  >陈</text>
+
+  <!-- 下弧：峰溪陈 -->
+  <path id="bottomArc" d="M15 45.5a19.5 19.5 0 0 0 34 0" fill="none"/>
+  <text font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="6.2" fill="#6b542e" letter-spacing="1.2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">峰溪陈</textPath>
+  </text>
+</svg>
