@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import BrandMark from '../components/BrandMark.vue'
 import { mockVotes, voteIntro } from '../mock/votes'
 import { useToast } from '../composables/useToast'
+import ScrollPage from '../components/ScrollPage.vue'
 
 const { show } = useToast()
 
@@ -15,14 +16,16 @@ function onCreateVote() {
 </script>
 
 <template>
-  <div class="vote-page">
-    <header class="page-head">
-      <BrandMark class="page-head__mark" />
-      <div class="page-head__text">
-        <h1>投票</h1>
-        <p>族务共议</p>
-      </div>
-    </header>
+  <ScrollPage label="投票内容">
+    <template #header>
+      <header class="page-head">
+        <BrandMark class="page-head__mark" />
+        <div class="page-head__text">
+          <h1>投票</h1>
+          <p>族务共议</p>
+        </div>
+      </header>
+    </template>
 
     <button type="button" class="create-btn" @click="onCreateVote">发起投票</button>
 
@@ -80,20 +83,14 @@ function onCreateVote() {
         用于凝聚各房意见、公开议事过程。正式投票与实名核验功能将在后续版本开放。
       </p>
     </section>
-  </div>
+  </ScrollPage>
 </template>
 
 <style scoped>
-.vote-page {
-  padding: 16px 16px 28px;
-  max-width: 720px;
-  margin: 0 auto;
-}
 .page-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
 }
 .page-head__text {
   min-width: 0;

@@ -100,6 +100,10 @@ const lineageLines = computed(() =>
         </div>
       </header>
 
+      <div v-if="$slots.actions" class="person-card__actions">
+        <slot name="actions" />
+      </div>
+
       <section v-if="person.resume" class="person-card__section">
         <h3>行传</h3>
         <p class="person-card__resume">{{ formatResume(person.resume) }}</p>
@@ -167,6 +171,11 @@ const lineageLines = computed(() =>
   gap: 16px;
   align-items: center;
   margin-bottom: 20px;
+}
+.person-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .person-card__name {
   margin: 0 0 4px;

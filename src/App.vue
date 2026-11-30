@@ -28,7 +28,7 @@ watch(activeTab, () => {
   <div class="app-shell">
     <AppTabBar v-model="activeTab" />
 
-    <main class="app-main" :class="{ 'app-main--fill': activeTab === 'genealogy' }">
+    <main class="app-main" :class="{ 'app-main--fill': activeTab !== 'me' }">
       <KeepAlive>
         <component :is="currentPage" :key="activeTab" />
       </KeepAlive>
@@ -53,26 +53,20 @@ watch(activeTab, () => {
 .app-main {
   flex: 1;
   min-height: 0;
+  min-width: 0;
   overflow: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
-  /* 手机：为底部 fixed 导航留空 */
-  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
 }
 .app-main--fill {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 901px) {
   .app-shell {
     flex-direction: row;
-  }
-  .app-main,
-  .app-main--fill {
-    padding-bottom: 0;
   }
 }
 </style>

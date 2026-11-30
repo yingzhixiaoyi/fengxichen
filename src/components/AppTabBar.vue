@@ -71,12 +71,11 @@ const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
 </template>
 
 <style scoped>
-/* 手机：底部固定四栏 */
+/* 手机：底栏占据实际高度，中间内容滚动。 */
 .tab-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
+  order: 1;
+  flex-shrink: 0;
   z-index: 100;
   display: flex;
   flex-direction: column;
@@ -123,11 +122,7 @@ const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
 /* PC：左侧常驻侧栏 */
 @media (min-width: 901px) {
   .tab-bar {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    flex-shrink: 0;
+    order: 0;
     width: 168px;
     height: 100%;
     padding: 18px 12px;

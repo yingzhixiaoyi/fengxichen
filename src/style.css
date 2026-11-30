@@ -48,7 +48,7 @@ code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 全端锁视口，避免底栏随页面滚走；滚动只发生在 .app-main */
+/* 锁住视口，各页在自己的内容区内滚动。 */
 html,
 body,
 #app {

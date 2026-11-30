@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { homeBanners, homeHotEvents, homePastEvents } from '../mock/home'
+import ScrollPage from '../components/ScrollPage.vue'
 
 const assetBase = import.meta.env.BASE_URL || './'
 const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
@@ -24,21 +25,23 @@ function go(index: number) {
 </script>
 
 <template>
-  <div class="home-page">
-    <header class="page-head">
-      <img
-        class="page-head__brand"
-        :src="brandUrl"
-        alt="峰溪陈氏"
-        width="48"
-        height="48"
-        decoding="async"
-      />
-      <div class="page-head__text">
-        <h1>峰溪陈氏</h1>
-        <p>义门一脉 · 宗族动态</p>
-      </div>
-    </header>
+  <ScrollPage label="首页内容">
+    <template #header>
+      <header class="page-head">
+        <img
+          class="page-head__brand"
+          :src="brandUrl"
+          alt="峰溪陈氏"
+          width="48"
+          height="48"
+          decoding="async"
+        />
+        <div class="page-head__text">
+          <h1>峰溪陈氏</h1>
+          <p>义门一脉 · 宗族动态</p>
+        </div>
+      </header>
+    </template>
 
     <section class="banner" aria-label="轮播图">
       <div class="banner__track" :style="{ transform: `translateX(-${active * 100}%)` }">
@@ -97,20 +100,14 @@ function go(index: number) {
         </li>
       </ul>
     </section>
-  </div>
+  </ScrollPage>
 </template>
 
 <style scoped>
-.home-page {
-  padding: 16px 16px 28px;
-  max-width: 720px;
-  margin: 0 auto;
-}
 .page-head {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
 }
 .page-head__brand {
   flex-shrink: 0;

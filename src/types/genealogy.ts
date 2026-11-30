@@ -71,6 +71,8 @@ export interface GenealogyData {
   people: Person[]
 }
 
+export type GenerationFilter = 'all' | 'latest' | 'range' | number
+
 /** 树节点（运行时由 flat people 组装） */
 export interface PersonTreeNode {
   person: Person

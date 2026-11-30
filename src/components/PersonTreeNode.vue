@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import type { PersonTreeNode } from '../types/genealogy'
 import PhotoSlot from './PhotoSlot.vue'
-import { smallName } from '../utils/kinshipFields'
+import { displayPersonAlias } from '../utils/displayName'
 
 const props = defineProps<{
   node: PersonTreeNode
@@ -30,11 +30,11 @@ watch(
 
 const hasChildren = () => props.node.children.length > 0
 
-/** 谱名后括号附小名（字），如 【32】世炅（陈俊） */
+/** 谱名后用括号标注字或小名。 */
 const displayCaption = computed(() => {
   const base = props.node.person.caption || props.node.person.name
-  const xiao = smallName(props.node.person)
-  return xiao ? `${base}（${xiao}）` : base
+  const alias = displayPersonAlias(props.node.person)
+  return alias ? `${base}（${alias}）` : base
 })
 </script>
 
