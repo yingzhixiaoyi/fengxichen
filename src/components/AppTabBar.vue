@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export type AppTab = 'home' | 'vote' | 'genealogy' | 'me'
+export type AppTab = 'home' | 'genealogy'
 
 defineProps<{
   modelValue: AppTab
@@ -11,9 +11,7 @@ defineEmits<{
 
 const tabs: { id: AppTab; label: string; icon: string }[] = [
   { id: 'home', label: '首页', icon: 'home' },
-  { id: 'vote', label: '投票', icon: 'vote' },
   { id: 'genealogy', label: '族谱', icon: 'tree' },
-  { id: 'me', label: '我', icon: 'me' },
 ]
 
 const assetBase = import.meta.env.BASE_URL || './'
@@ -41,22 +39,13 @@ const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
           <svg v-if="tab.icon === 'home'" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
             <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round" />
           </svg>
-          <svg v-else-if="tab.icon === 'vote'" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
-            <path d="M8 3h8v4H8V3Z" stroke-linejoin="round" />
-            <path d="M10 7v4l-5 8h14l-5-8V7" stroke-linejoin="round" />
-            <path d="M9 15h6" stroke-linecap="round" />
-          </svg>
-          <svg v-else-if="tab.icon === 'tree'" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+          <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
             <path d="M12 21V11" stroke-linecap="round" />
             <circle cx="12" cy="7" r="3.2" />
             <path d="M12 11c-3.5 1.2-5.5 3.4-6.5 6.2" stroke-linecap="round" />
             <path d="M12 11c3.5 1.2 5.5 3.4 6.5 6.2" stroke-linecap="round" />
             <circle cx="6.2" cy="17.5" r="1.6" />
             <circle cx="17.8" cy="17.5" r="1.6" />
-          </svg>
-          <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="12" cy="8" r="3.2" />
-            <path d="M5.5 19.5c1.4-3.2 3.7-4.8 6.5-4.8s5.1 1.6 6.5 4.8" stroke-linecap="round" />
           </svg>
         </span>
         <span class="tab-bar__label">{{ tab.label }}</span>
@@ -90,7 +79,7 @@ const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
 }
 .tab-bar__items {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 2px;
 }
 .tab-bar__item {

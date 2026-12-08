@@ -2,7 +2,9 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { homeBanners, homeHotEvents, homePastEvents } from '../mock/home'
 import ScrollPage from '../components/ScrollPage.vue'
+import { useToast } from '../composables/useToast'
 
+const { show } = useToast()
 const assetBase = import.meta.env.BASE_URL || './'
 const brandUrl = `${assetBase}brand-icon.jpg`.replace(/([^:]\/)\/+/g, '$1')
 
@@ -21,6 +23,10 @@ onBeforeUnmount(() => {
 
 function go(index: number) {
   active.value = index
+}
+
+function openAllEvents() {
+  show('暂未开放')
 }
 </script>
 
@@ -88,6 +94,7 @@ function go(index: number) {
     <section class="block">
       <div class="block__head">
         <h2>往期事件</h2>
+        <button type="button" class="block__link" @click="openAllEvents">全部事件</button>
       </div>
       <ul class="event-list event-list--past">
         <li v-for="item in homePastEvents" :key="item.id" class="event-list__item">
@@ -214,6 +221,17 @@ function go(index: number) {
   font-size: 16px;
   font-weight: 700;
 }
+.block__link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #8a7760;
+  font-size: 13px;
+  cursor: pointer;
+}
+.block__link:active {
+  color: #5a4324;
+}
 
 .event-list {
   list-style: none;
@@ -232,6 +250,7 @@ function go(index: number) {
   font-size: 13px;
   color: #5c4a36;
   line-height: 1.55;
+  white-space: pre-line;
 }
 .event-list__meta {
   display: flex;

@@ -3,17 +3,13 @@ import { computed, ref, watch } from 'vue'
 import AppTabBar, { type AppTab } from './components/AppTabBar.vue'
 import AppToast from './components/AppToast.vue'
 import HomePage from './pages/HomePage.vue'
-import VotePage from './pages/VotePage.vue'
 import GenealogyPage from './pages/GenealogyPage.vue'
-import MePage from './pages/MePage.vue'
 
 const activeTab = ref<AppTab>('home')
 
 const pageMap = {
   home: HomePage,
-  vote: VotePage,
   genealogy: GenealogyPage,
-  me: MePage,
 } as const
 
 const currentPage = computed(() => pageMap[activeTab.value])
@@ -28,7 +24,7 @@ watch(activeTab, () => {
   <div class="app-shell">
     <AppTabBar v-model="activeTab" />
 
-    <main class="app-main" :class="{ 'app-main--fill': activeTab !== 'me' }">
+    <main class="app-main app-main--fill">
       <KeepAlive>
         <component :is="currentPage" :key="activeTab" />
       </KeepAlive>
