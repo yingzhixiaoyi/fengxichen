@@ -1,4 +1,12 @@
 :root {
+  /**
+   * 全站字号比例（等比放大用）。
+   * 用途：村中长辈阅读，整体略放大；不引入「长辈模式」开关。
+   * 使用说明：只改这一处即可；各组件 font-size 写成 calc(Npx * var(--fx-font-scale))。
+   * 建议区间：1～1.25；默认 1.15（约放大 15%）。
+   */
+  --fx-font-scale: 1.15;
+
   font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
     'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', serif;
   line-height: 1.5;
@@ -9,6 +17,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* 未单独声明字号的节点随比例放大 */
+  font-size: calc(16px * var(--fx-font-scale));
 }
 
 *,

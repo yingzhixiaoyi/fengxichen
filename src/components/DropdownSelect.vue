@@ -1,25 +1,41 @@
 <script setup lang="ts" generic="T extends string | number | null">
+/**
+ * 无障碍下拉选择：Teleport 面板、键盘导航、KeepAlive 失活时关闭。
+ * 使用场景：PersonGenerationList 筛选项。
+ */
 import { computed, nextTick, onDeactivated, ref, useId, watch } from 'vue'
 
 const props = defineProps<{
   label: string
   options: readonly { value: T; label: string; disabled?: boolean }[]
 }>()
+/** 当前选中值（v-model）。 */
 const value = defineModel<T>({ required: true })
 
+/** 触发器/列表关联 id。 */
 const id = useId()
+/** 触发按钮 DOM。 */
 const trigger = ref<HTMLButtonElement | null>(null)
+/** 选项列表 DOM。 */
 const list = ref<HTMLUListElement | null>(null)
+/** 面板内隐藏的关闭焦点陷阱节点。 */
 const dismiss = ref<HTMLButtonElement | null>(null)
+/** 面板是否打开。 */
 const open = ref(false)
+/** 键盘高亮的选项下标。 */
 const activeIndex = ref(-1)
+/** 面板定位 CSS 变量。 */
 const position = ref<Record<string, string>>({})
+/** 当前值在 options 中的下标。 */
 const selectedIndex = computed(() => props.options.findIndex((option) => option.value === value.value))
+/** 触发器展示文案。 */
 const selectedLabel = computed(() => props.options[selectedIndex.value]?.label ?? '请选择')
+/** 可点选（非 disabled）选项下标列表。 */
 const enabledIndexes = computed(() =>
   props.options.flatMap((option, index) => option.disabled ? [] : [index]),
 )
 
+/** 用途：按触发器位置计算面板 CSS 变量（上方/下方自适应）。 */
 function positionPanel() {
   const rect = trigger.value?.getBoundingClientRect()
   if (!rect) return
@@ -40,11 +56,13 @@ function positionPanel() {
   }
 }
 
+/** 用途：把高亮项滚入列表可视区。 */
 function revealOption() {
   const item = list.value?.children[activeIndex.value]
   item?.scrollIntoView({ block: 'nearest' })
 }
 
+/** 用途：打开选项面板并聚焦列表。 */
 async function openOptions() {
   if (open.value || !enabledIndexes.value.length) return
   const selected = selectedIndex.value
@@ -56,6 +74,7 @@ async function openOptions() {
   revealOption()
 }
 
+/** 用途：关闭面板；可选把焦点还给触发器。 */
 async function closeOptions(restoreFocus = true) {
   if (!open.value) return
   open.value = false
@@ -64,6 +83,7 @@ async function closeOptions(restoreFocus = true) {
   trigger.value?.focus({ preventScroll: true })
 }
 
+/** 用途：选中某项并关闭。 */
 function choose(index: number) {
   const option = props.options[index]
   if (!option || option.disabled) return
@@ -71,6 +91,7 @@ function choose(index: number) {
   void closeOptions()
 }
 
+/** 用途：列表内方向键/Home/End/Enter 导航。 */
 function onListKeydown(event: KeyboardEvent) {
   const indexes = enabledIndexes.value
   const current = indexes.indexOf(activeIndex.value)
@@ -85,6 +106,7 @@ function onListKeydown(event: KeyboardEvent) {
   revealOption()
 }
 
+/** 用途：Tab 在列表与 dismiss 按钮间循环，避免焦点逃出面板。 */
 function keepFocus(event: KeyboardEvent) {
   if (!dismiss.value?.getClientRects().length) return
   const next = event.target === dismiss.value ? list.value : dismiss.value
@@ -101,8 +123,11 @@ onDeactivated(() => void closeOptions(false))
 </script>
 
 <template>
+  <!-- 用途：带标签的下拉选择；内容：触发器 + Teleport 面板 -->
   <div class="dropdown-select">
+    <!-- 用途：字段标签文案 -->
     <span :id="`${id}-label`" class="dropdown-select__label">{{ label }}</span>
+    <!-- 用途：打开选项；内容：当前选中文案 -->
     <button
       ref="trigger"
       type="button"
@@ -120,9 +145,12 @@ onDeactivated(() => void closeOptions(false))
       <span class="dropdown-select__chevron" aria-hidden="true" />
     </button>
 
+    <!-- 用途：挂到 body 以免被底栏裁切；内容：遮罩 + 选项列表 -->
     <Teleport to="body">
       <div v-if="open" class="dropdown-popup">
+        <!-- 用途：点击遮罩关闭 -->
         <div class="dropdown-popup__mask" aria-hidden="true" @click="closeOptions()" />
+        <!-- 用途：定位后的选项面板 -->
         <div
           :id="`${id}-panel`"
           class="dropdown-popup__panel"
@@ -133,12 +161,14 @@ onDeactivated(() => void closeOptions(false))
           @keydown.esc.stop.prevent="closeOptions()"
           @keydown.tab.prevent="keepFocus"
         >
+          <!-- 用途：面板头（含焦点陷阱关闭钮） -->
           <header class="dropdown-popup__header">
             <strong>{{ label }}</strong>
             <button ref="dismiss" type="button" class="dropdown-popup__close" @click="closeOptions()">
               关闭
             </button>
           </header>
+          <!-- 用途：可键盘导航的选项列表 -->
           <ul
             ref="list"
             class="dropdown-popup__list"
@@ -148,6 +178,7 @@ onDeactivated(() => void closeOptions(false))
             :aria-activedescendant="activeIndex >= 0 ? `${id}-option-${activeIndex}` : undefined"
             @keydown="onListKeydown"
           >
+            <!-- 用途：单个选项；内容：标签与选中勾 -->
             <li
               v-for="(option, index) in options"
               :id="`${id}-option-${index}`"
@@ -173,18 +204,19 @@ onDeactivated(() => void closeOptions(false))
 .dropdown-select {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
   min-width: 0;
+}
+.dropdown-select > * + * {
+  margin-top: 4px;
 }
 .dropdown-select__label {
   color: #6b542e;
-  font-size: 13px;
+  font-size: calc(13px * var(--fx-font-scale));
 }
 .dropdown-select__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
   width: 100%;
   min-height: 38px;
   padding: 6px 10px;
@@ -192,9 +224,12 @@ onDeactivated(() => void closeOptions(false))
   border-radius: 8px;
   background: #fffaf3;
   color: #2c2418;
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   text-align: left;
   cursor: pointer;
+}
+.dropdown-select__trigger > * + * {
+  margin-left: 8px;
 }
 .dropdown-select__trigger[aria-expanded='true'] {
   border-color: #a88352;
@@ -255,13 +290,15 @@ onDeactivated(() => void closeOptions(false))
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
   min-height: 36px;
   padding: 8px 10px;
   border-radius: 7px;
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+.dropdown-popup__option > * + * {
+  margin-left: 12px;
 }
 .dropdown-popup__option[aria-disabled='true'] {
   opacity: 0.5;
@@ -324,7 +361,7 @@ onDeactivated(() => void closeOptions(false))
   }
   .dropdown-popup__option {
     min-height: 44px;
-    font-size: 16px;
+    font-size: calc(16px * var(--fx-font-scale));
   }
 }
 </style>

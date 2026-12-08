@@ -5,7 +5,10 @@ export interface SpouseFromResume {
   value: string
 }
 
-/** 兼容旧 WebView：不用 String.matchAll / lookbehind */
+/**
+ * 【原有备注】兼容旧 WebView：不用 String.matchAll / lookbehind。
+ * 【补充说明】在 `extractSpousesFromResume` 内遍历配偶正则命中。
+ */
 function eachMatch(text: string, re: RegExp, fn: (m: RegExpExecArray) => void) {
   const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`
   const pattern = new RegExp(re.source, flags)

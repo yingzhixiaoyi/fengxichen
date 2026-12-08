@@ -1,8 +1,11 @@
-import type { Person } from '../types/genealogy'
+import type { Person } from '../type'
 import type { NameListField } from './parseNameList'
 import { parseNameList } from './parseNameList'
 
-/** 兄弟排序：按谱系 code */
+/**
+ * 用途：同一父亲下的子女，按谱系 code 排序。
+ * 使用场景：`buildKinshipFields` 拼「兄弟」行。
+ */
 function siblingsOf(parentId: string, peopleById: Map<string, Person>): Person[] {
   const list: Person[] = []
   for (const p of peopleById.values()) {
@@ -12,7 +15,10 @@ function siblingsOf(parentId: string, peopleById: Map<string, Person>): Person[]
   return list
 }
 
-/** 小名：优先取名录「字」，其次「名」 */
+/**
+ * 【原有备注】小名：优先取名录「字」，其次「名」。
+ * 【补充说明】供 `displayPersonAlias` / 亲属名录括号备注。
+ */
 export function smallName(person: Person): string {
   const fields = parseNameList(person.nameList || person.name, person.name)
   const zi = fields.find((f) => f.label === '字' && f.value)?.value?.trim()
@@ -22,6 +28,7 @@ export function smallName(person: Person): string {
   return ''
 }
 
+/** 用途：从 alias 提取「长子/次子/独子」等行第，非行第则空串。 */
 function birthOrder(person: Person): string {
   const alias = (person.alias || '').trim()
   return /^[长次三四五十]?子$|^独子$/.test(alias) ? alias : ''

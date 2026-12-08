@@ -5,7 +5,9 @@
  * （思升为谱中第 1 世）；峰溪陈始祖维吉公为第 10 世。
  */
 
+/** 本谱第 1 世对应陈胡公满的世次（思升公行传锚定）。 */
 const HUGONG_AT_GEN1 = 84
+/** 本谱第 1 世对应义门旺公的世次。 */
 const WANG_AT_GEN1 = 11
 /** 南昌庄思升公在本谱世次 */
 export const SISHENG_GENERATION = 1
@@ -28,6 +30,10 @@ export interface LineageRelation {
   weiji: number | null
 }
 
+/**
+ * 用途：由本谱世次换算胡公/旺公/思升/维吉关系。
+ * 使用场景：人物卡 `lineageRelationLines`。
+ */
 export function lineageRelation(generation: number): LineageRelation | null {
   const g = Number(generation)
   if (!Number.isFinite(g) || g < 1) return null

@@ -1,7 +1,19 @@
 import { createApp } from 'vue'
+import '@yingzhixiaoyi/style-base/style.base.css'
+import '@yingzhixiaoyi/ui/dist/ui.css'
+import 'virtual:uno.css'
 import './style.css'
 import App from './App.vue'
 
+/** 对齐 @yingzhixiaoyi/vite-config（hiddenDefaultNotification）+ vue-app-core：检测到新构建后整页刷新。 */
+document.body.addEventListener('plugin_web_update_notice', () => {
+  window.location.reload()
+})
+
+/**
+ * 用途：挂载失败时把错误写进 #app，避免白屏。
+ * 使用场景：window error / unhandledrejection / createApp 抛错。
+ */
 function showBootError(message: string) {
   const root = document.getElementById('app')
   if (!root) return
@@ -16,7 +28,6 @@ function showBootError(message: string) {
 
 window.addEventListener('error', (event) => {
   const msg = event.message || String(event.error || '未知错误')
-  // 忽略 vite legacy 探测时故意抛出的语法探测错误
   if (/import\.meta\.resolve|vite: loading legacy/i.test(msg)) return
   showBootError(msg)
 })

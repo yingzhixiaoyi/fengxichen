@@ -15,7 +15,9 @@ defineProps<{
 </script>
 
 <template>
+  <!-- 用途：人物照片槽；内容：实图或姓氏占位 -->
   <div class="photo-slot" :class="`photo-slot--${size ?? 'md'}`" :title="name">
+    <!-- 用途：真实照片 -->
     <img
       v-if="src"
       class="photo-slot__img"
@@ -23,6 +25,7 @@ defineProps<{
       :alt="name"
       loading="lazy"
     />
+    <!-- 用途：无图占位；内容：首字 + 可选世次 -->
     <div v-else class="photo-slot__placeholder" aria-hidden="true">
       <span class="photo-slot__char">{{ name.slice(0, 1) || '陈' }}</span>
       <span v-if="generation" class="photo-slot__gen">{{ generation }}世</span>
@@ -43,17 +46,17 @@ defineProps<{
 .photo-slot--sm {
   width: 28px;
   height: 28px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
 }
 .photo-slot--md {
   width: 56px;
   height: 56px;
-  font-size: 18px;
+  font-size: calc(18px * var(--fx-font-scale));
 }
 .photo-slot--lg {
   width: 96px;
   height: 96px;
-  font-size: 28px;
+  font-size: calc(28px * var(--fx-font-scale));
 }
 .photo-slot__img {
   width: 100%;
@@ -67,8 +70,10 @@ defineProps<{
   justify-content: center;
   width: 100%;
   height: 100%;
-  gap: 8px;
   background: linear-gradient(145deg, #f3ebe0, #d9cbb8);
+}
+.photo-slot__placeholder > * + * {
+  margin-top: 8px;
 }
 .photo-slot__char {
   font-weight: 600;

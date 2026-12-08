@@ -1,6 +1,9 @@
 <script setup lang="ts">
+/**
+ * 世系树递归节点：折叠、选中、祖先强制展开。
+ */
 import { computed, ref, watch } from 'vue'
-import type { PersonTreeNode } from '../types/genealogy'
+import type { PersonTreeNode } from '../type'
 import PhotoSlot from './PhotoSlot.vue'
 import { displayPersonAlias } from '../utils/displayName'
 
@@ -16,8 +19,10 @@ const emit = defineEmits<{
   select: [id: string]
 }>()
 
+/** 当前缩进深度（根为 0）。 */
 const depth = computed(() => props.depth ?? 0)
 
+/** 子树是否展开；根或 expandIds 命中时默认开。 */
 const open = ref(depth.value === 0 || props.expandIds.has(props.node.person.id))
 
 watch(
@@ -28,9 +33,10 @@ watch(
   { deep: true },
 )
 
+/** 用途：是否有子节点（决定折叠按钮与子列表）。 */
 const hasChildren = () => props.node.children.length > 0
 
-/** 谱名后用括号标注字或小名。 */
+/** 【原有备注】谱名后用括号标注字或小名。 */
 const displayCaption = computed(() => {
   const base = props.node.person.caption || props.node.person.name
   const alias = displayPersonAlias(props.node.person)
@@ -39,7 +45,9 @@ const displayCaption = computed(() => {
 </script>
 
 <template>
+  <!-- 用途：单个树节点；内容：行 + 可选子树 -->
   <li class="tree-node" :data-id="node.person.id" :data-depth="depth">
+    <!-- 用途：可选中的人物行；内容：折叠钮、头像、谱名、子女数 -->
     <div
       class="tree-node__row"
       :class="{ 'is-selected': selectedId === node.person.id }"
@@ -67,6 +75,7 @@ const displayCaption = computed(() => {
       </div>
       <span v-if="hasChildren()" class="tree-node__count">{{ node.children.length }}</span>
     </div>
+    <!-- 用途：子节点列表；展开且有子时渲染 -->
     <ul v-if="hasChildren() && open" class="tree-node__children">
       <PersonTreeNode
         v-for="child in node.children"
@@ -92,7 +101,6 @@ const displayCaption = computed(() => {
 .tree-node__row {
   display: flex;
   align-items: center;
-  gap: 8px;
   box-sizing: border-box;
   width: max-content;
   min-width: 220px;
@@ -100,6 +108,9 @@ const displayCaption = computed(() => {
   border-radius: 10px;
   cursor: pointer;
   transition: background 0.15s;
+}
+.tree-node__row > * + * {
+  margin-left: 8px;
 }
 .tree-node__row:hover {
   background: #f3ebe0;
@@ -117,7 +128,7 @@ const displayCaption = computed(() => {
   background: transparent;
   cursor: pointer;
   color: #8a7358;
-  font-size: 11px;
+  font-size: calc(11px * var(--fx-font-scale));
   line-height: 18px;
   padding: 0;
   text-align: center;
@@ -130,23 +141,25 @@ const displayCaption = computed(() => {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+}
+.tree-node__text > * + * {
+  margin-top: 1px;
 }
 .tree-node__name {
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   color: #2c2418;
   white-space: nowrap;
   line-height: 1.35;
 }
 .tree-node__alias {
-  font-size: 11px;
+  font-size: calc(11px * var(--fx-font-scale));
   color: #8a7760;
   white-space: nowrap;
   line-height: 1.3;
 }
 .tree-node__count {
   flex-shrink: 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--fx-font-scale));
   color: #9a8570;
   background: #efe6d8;
   border-radius: 999px;
@@ -200,12 +213,14 @@ const displayCaption = computed(() => {
   .tree-node__row {
     min-width: 200px;
     padding: 8px 10px;
-    gap: 6px;
+  }
+  .tree-node__row > * + * {
+    margin-left: 6px;
   }
   .tree-node__row :deep(.photo-slot--sm) {
     width: 26px;
     height: 26px;
-    font-size: 11px;
+    font-size: calc(11px * var(--fx-font-scale));
   }
   .tree-node__row :deep(.photo-slot__gen) {
     display: none;

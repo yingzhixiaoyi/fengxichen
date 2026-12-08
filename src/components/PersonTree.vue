@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import type { PersonTreeNode } from '../types/genealogy'
+/**
+ * 世系树根列表：横向可滚，深层缩进不挤扁姓名。
+ */
+import type { PersonTreeNode } from '../type'
 import PersonTreeNodeView from './PersonTreeNode.vue'
 
 defineProps<{
@@ -14,8 +17,11 @@ defineEmits<{
 </script>
 
 <template>
+  <!-- 用途：树横向滚动容器；内容：根节点递归列表 -->
   <div class="person-tree-scroller">
+    <!-- 用途：树根 ul；内容：各 PersonTreeNode -->
     <ul class="person-tree">
+      <!-- 用途：单个根分支；内容：人物行与子树 -->
       <PersonTreeNodeView
         v-for="node in roots"
         :key="node.person.id"

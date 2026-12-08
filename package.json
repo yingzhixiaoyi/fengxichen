@@ -10,16 +10,32 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.44"
+    "@yingzhixiaoyi/shared": "0.1.0",
+    "@yingzhixiaoyi/style-base": "0.0.1",
+    "@yingzhixiaoyi/ts-config": "0.0.1",
+    "@yingzhixiaoyi/ui": "0.0.1",
+    "@yingzhixiaoyi/unocss-config": "0.0.1",
+    "@yingzhixiaoyi/utils": "0.0.1",
+    "@yingzhixiaoyi/vite-config": "0.1.2",
+    "@yingzhixiaoyi/vue-app-core": "0.1.3",
+    "@yingzhixiaoyi/vue-state": "0.1.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.44",
+    "vue-hooks-plus": "^2.4.3",
+    "vue-i18n": "^11.4.26",
+    "vue-router": "^4.6.3",
+    "vue3-toastify": "^0.2.9"
   },
   "devDependencies": {
+    "@iconify/json": "^2.2.567",
     "@types/node": "^24.19.2",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue": "^6.0.2",
     "@vue/tsconfig": "^0.9.1",
     "node-ssh": "14.0.0",
     "terser": "^5.51.4",
     "typescript": "~6.0.3",
-    "vite": "^8.3.6",
+    "unocss": "66.5.7",
+    "vite": "^7.2.2",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.171.1"
   },

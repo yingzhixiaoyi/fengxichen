@@ -1,4 +1,7 @@
-/** 首页轮播 / 事件（mock） */
+/**
+ * 首页轮播 / 事件（mock）。
+ * 使用场景：仅 `HomePage.vue`；二期接接口后替换为本文件同等形状的数据。
+ */
 
 export interface HomeBanner {
   id: string
@@ -39,6 +42,24 @@ export const homeBanners: HomeBanner[] = [
 /** 全部事件，按日期从新到旧 */
 export const homeEvents: HomeEvent[] = [
   {
+    id: 'e0',
+    title: '义门陈氏续修字辈序',
+    summary:
+      '尝闻木有本而枝叶茂，水有源而流泽长。吾义门陈氏一脉，源出江州，播迁四海，历代先祖以孝义立身、诗书传家，义风垂范千古。昔先贤所立二十四字派语：\n\n' +
+        '维以克盈，大嘉怀景，\n' +
+        '守君奉归，魁文子之，\n' +
+        '衍后昆克，昭明世德\n\n' +
+        '——言简意赅，历代谨遵。\n\n' +
+      '今瓜瓞绵延，丁口日繁，旧字辈将次递尽。为使世系井然、长幼有序，经族中合议，谨遵义门祖训，续拟新字辈二十四言，附于“德”字之后：\n\n' +
+      '承先启绪，裕振纲常。\n' +
+      '诗书继泽，礼乐传扬。\n' +
+      '崇仁尚信，永锡祯祥。\n\n' +
+      '愿我义门后世子孙，仰承先德，崇仁守信，耕读传家，敦睦宗谊，无负先祖“义门”之盛誉。凡我族人，宜共遵之，永世弗替！\n\n' +
+      '义门陈氏宗亲 谨识',
+    date: '2026-12-08',
+    tag: '修谱',
+  },
+  {
     id: 'e1',
     title: '2026年12月7日理事会纪要',
     summary:
@@ -55,32 +76,11 @@ export const homeEvents: HomeEvent[] = [
     tag: '理事会',
   },
   {
-    id: 'e2',
-    title: '清明祭祖报名开启',
-    summary: '请各房系联络人统计到场人数，便于准备祭品与席位。',
-    date: '2026-03-28',
-    tag: '祭祀',
-  },
-  {
     id: 'e3',
     title: '族谱照片征集',
     summary: '欢迎提交近三代族人标准照，将逐步挂入人物卡片。',
     date: '2026-03-20',
     tag: '征集',
-  },
-  {
-    id: 'e4',
-    title: '祠堂修缮进度通报',
-    summary: '大殿瓦面已完成，碑廊油漆下周进场。',
-    date: '2026-03-12',
-    tag: '工程',
-  },
-  {
-    id: 'e5',
-    title: '2025 冬至团拜',
-    summary: '各房代表汇报一年事务，共议来年祭祀与修谱安排。',
-    date: '2025-12-21',
-    tag: '团拜',
   },
   {
     id: 'e6',
@@ -90,23 +90,19 @@ export const homeEvents: HomeEvent[] = [
     tag: '修谱',
   },
   {
-    id: 'e7',
-    title: '义门陈文史讲座',
-    summary: '特邀乡贤讲述江州义门与峰溪分支迁徙脉络。',
-    date: '2025-08-16',
-    tag: '讲座',
-  },
-  {
     id: 'e8',
     title: '青少年字辈启蒙课',
-    summary: '带领少年识读字辈歌，临写「维以克盈」四字。',
+    summary:
+      '带领少年识读义门陈氏字辈歌，讲解世系长幼之义，本谱旧派二十四字如下：' +
+      '\n\n' +
+      '维以克盈，大嘉怀景，\n守君奉归，魁文子之，\n衍后昆克，昭明世德。',
     date: '2025-07-02',
     tag: '教化',
   },
 ]
 
-/** 近期热点：最新 3 条 */
-export const homeHotEvents = homeEvents.slice(0, 3)
+/** 近期热点：最新 2 条（续修字辈序、理事会纪要） */
+export const homeHotEvents = homeEvents.slice(0, 2)
 
-/** 往期事件：其余 */
-export const homePastEvents = homeEvents.slice(3)
+/** 往期事件：其余（含族谱照片征集等） */
+export const homePastEvents = homeEvents.slice(2)

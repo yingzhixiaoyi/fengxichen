@@ -1,6 +1,10 @@
 <script setup lang="ts">
+/**
+ * 人物详情卡：头像、名录、世系关系、行传、嘱托。
+ * 使用场景：GenealogyPage 右侧/下方详情面板。
+ */
 import { computed } from 'vue'
-import type { Person } from '../types/genealogy'
+import type { Person } from '../type'
 import PhotoSlot from './PhotoSlot.vue'
 import { displayFamilyName } from '../utils/displayName'
 import { buildKinshipFields } from '../utils/kinshipFields'
@@ -54,6 +58,7 @@ function formatResume(text: string): string {
     .join('\n\n')
 }
 
+/** 名录字段：祖父/父/兄弟 + 谱名/字/配氏等。 */
 const nameFields = computed(() => {
   if (!props.person) return []
   const kinship = props.peopleById
@@ -70,14 +75,17 @@ const nameFields = computed(() => {
   return [...kinship, ...personal]
 })
 
+/** 世系关系分段文案（胡公/旺公/思升/维吉）。 */
 const lineageLines = computed(() =>
   props.person?.generation ? lineageRelationLines(props.person.generation) : [],
 )
 </script>
 
 <template>
+  <!-- 用途：人物详情侧栏；内容：头像名录行传或空态 -->
   <aside class="person-card">
     <template v-if="person">
+      <!-- 用途：详情头；内容：大头像与姓名世次 -->
       <header class="person-card__head">
         <PhotoSlot
           :src="person.photo"
@@ -168,18 +176,24 @@ const lineageLines = computed(() =>
 }
 .person-card__head {
   display: flex;
-  gap: 16px;
   align-items: center;
   margin-bottom: 20px;
+}
+.person-card__head > * + * {
+  margin-left: 16px;
 }
 .person-card__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  margin: -8px 0 0 -8px;
+  width: calc(100% + 8px);
+}
+.person-card__actions > * {
+  margin: 8px 0 0 8px;
 }
 .person-card__name {
   margin: 0 0 4px;
-  font-size: 24px;
+  font-size: calc(24px * var(--fx-font-scale));
   font-weight: 650;
   color: #2a2116;
 }
@@ -187,16 +201,18 @@ const lineageLines = computed(() =>
 .person-card__family {
   margin: 0;
   color: #7a654c;
-  font-size: 13px;
+  font-size: calc(13px * var(--fx-font-scale));
 }
 .person-card__lineage {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   margin: 4px 0 0;
   color: #5c4a36;
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   line-height: 1.45;
+}
+.person-card__lineage > * + * {
+  margin-top: 2px;
 }
 .person-card__lineage-item {
   display: block;
@@ -208,7 +224,7 @@ const lineageLines = computed(() =>
 }
 .person-card__section h3 {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--fx-font-scale));
   letter-spacing: 0.04em;
   color: #8b7355;
   font-weight: 600;
@@ -222,17 +238,21 @@ const lineageLines = computed(() =>
 .name-list {
   margin: 0;
   display: grid;
-  gap: 8px;
+}
+.name-list > * + * {
+  margin-top: 8px;
 }
 .name-list__row {
   display: grid;
   grid-template-columns: 3.2em 1fr;
-  gap: 10px;
   align-items: baseline;
+}
+.name-list__row > * + * {
+  margin-left: 10px;
 }
 .name-list__row dt {
   margin: 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   color: #8b7355;
 }
 .name-list__row dd {
@@ -244,12 +264,12 @@ const lineageLines = computed(() =>
 }
 .person-card__hint {
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--fx-font-scale));
   color: #8a7760;
   line-height: 1.6;
 }
 .person-card__hint code {
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   background: #efe6d8;
   padding: 1px 5px;
   border-radius: 4px;
@@ -259,14 +279,18 @@ const lineageLines = computed(() =>
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+}
+.person-card__messages > * + * {
+  margin-top: 12px;
 }
 .msg__meta {
   display: flex;
-  gap: 8px;
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   color: #7a654c;
   margin-bottom: 4px;
+}
+.msg__meta > * + * {
+  margin-left: 8px;
 }
 .person-card__empty {
   margin-top: 40%;

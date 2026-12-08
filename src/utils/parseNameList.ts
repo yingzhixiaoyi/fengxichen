@@ -6,6 +6,7 @@ export interface NameListField {
   value: string
 }
 
+/** 用途：判断名录片段是否以「氏」结尾（配氏/继配启发式）。 */
 function isShi(text: string): boolean {
   return /氏$/.test(text)
 }
@@ -85,6 +86,7 @@ export function parseNameList(nameList: string, fallbackName = ''): NameListFiel
   return fields
 }
 
+/** 配偶类名录标签，用于判断是否还需从行传补全。 */
 const SPOUSE_LABELS = new Set(['配氏', '继配', '续娶'])
 
 /**

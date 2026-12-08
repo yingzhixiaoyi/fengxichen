@@ -6,8 +6,11 @@ const model = defineModel<string>({ default: '' })
 </script>
 
 <template>
+  <!-- 用途：族谱顶栏搜索框；内容：图标、输入、清除 -->
   <label class="search-bar">
+    <!-- 用途：装饰性搜索图标 -->
     <span class="search-bar__icon" aria-hidden="true">⌕</span>
+    <!-- 用途：关键词输入；内容：v-model 绑定 keyword -->
     <input
       v-model="model"
       type="search"
@@ -15,6 +18,7 @@ const model = defineModel<string>({ default: '' })
       placeholder="搜索姓名、字辈、行传、房系…"
       autocomplete="off"
     />
+    <!-- 用途：清空关键词；有内容时才显示 -->
     <button
       v-if="model"
       type="button"
@@ -31,11 +35,13 @@ const model = defineModel<string>({ default: '' })
 .search-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
   background: #fff;
   border: 1px solid #e0d3c2;
   border-radius: 10px;
   padding: 8px 12px;
+}
+.search-bar > * + * {
+  margin-left: 8px;
 }
 .search-bar__icon {
   color: #9a8570;
@@ -44,7 +50,7 @@ const model = defineModel<string>({ default: '' })
   flex: 1;
   border: 0;
   outline: none;
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   background: transparent;
   color: #2c2418;
 }

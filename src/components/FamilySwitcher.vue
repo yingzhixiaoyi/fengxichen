@@ -1,6 +1,10 @@
 <script setup lang="ts">
+/**
+ * 手机端房系切换：触发条 + Teleport 底部选择层。
+ * 使用场景：GenealogyPage 树模式窄屏；打开时锁 body 滚动。
+ */
 import { computed, onUnmounted, watch } from 'vue'
-import type { Family } from '../types/genealogy'
+import type { Family } from '../type'
 import { displayFamilyName } from '../utils/displayName'
 
 const props = defineProps<{
@@ -14,18 +18,22 @@ const emit = defineEmits<{
   'update:open': [open: boolean]
 }>()
 
+/** 当前选中房系对象；无匹配时回退第一房。 */
 const activeFamily = computed(
   () => props.families.find((f) => f.id === props.modelValue) ?? props.families[0],
 )
 
+/** 用途：打开房系选择层。 */
 function openSheet() {
   emit('update:open', true)
 }
 
+/** 用途：关闭房系选择层。 */
 function closeSheet() {
   emit('update:open', false)
 }
 
+/** 用途：选中某房并关闭弹层。 */
 function pick(id: string) {
   emit('update:modelValue', id)
   closeSheet()
@@ -44,7 +52,9 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- 用途：手机房系切换器；内容：当前房触发条 + 底部 sheet -->
   <div class="family-switcher">
+    <!-- 用途：打开选择层；内容：当前房名与人数 -->
     <button type="button" class="family-switcher__trigger" @click="openSheet">
       <div class="family-switcher__text">
         <span class="family-switcher__label">当前房系</span>
@@ -58,9 +68,12 @@ onUnmounted(() => {
       </span>
     </button>
 
+    <!-- 用途：挂到 body 以免被底栏遮挡；内容：房系列表弹层 -->
     <Teleport to="body">
       <div v-if="open" class="family-sheet" role="dialog" aria-modal="true" aria-label="切换房系">
+        <!-- 用途：遮罩点击关闭 -->
         <button type="button" class="family-sheet__mask" aria-label="关闭" @click="closeSheet" />
+        <!-- 用途：底部面板；内容：标题与房系按钮列表 -->
         <div class="family-sheet__panel">
           <header class="family-sheet__head">
             <h2>切换房系</h2>
@@ -96,7 +109,6 @@ onUnmounted(() => {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
   text-align: left;
   border: 1px solid #e0d3c2;
   background: #fffaf3;
@@ -105,19 +117,24 @@ onUnmounted(() => {
   cursor: pointer;
   color: inherit;
 }
+.family-switcher__trigger > * + * {
+  margin-left: 12px;
+}
 .family-switcher__text {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+}
+.family-switcher__text > * + * {
+  margin-top: 2px;
 }
 .family-switcher__label {
-  font-size: 11px;
+  font-size: calc(11px * var(--fx-font-scale));
   color: #8a7760;
 }
 .family-switcher__name {
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -127,17 +144,19 @@ onUnmounted(() => {
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+}
+.family-switcher__meta > * + * {
+  margin-left: 8px;
 }
 .family-switcher__count {
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   color: #7a654c;
   background: #efe6d8;
   border-radius: 999px;
   padding: 2px 8px;
 }
 .family-switcher__action {
-  font-size: 13px;
+  font-size: calc(13px * var(--fx-font-scale));
   color: #6b542e;
   font-weight: 600;
 }
@@ -181,13 +200,13 @@ onUnmounted(() => {
 }
 .family-sheet__head h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: calc(16px * var(--fx-font-scale));
 }
 .family-sheet__close {
   border: 0;
   background: transparent;
   color: #7a654c;
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   cursor: pointer;
   padding: 4px 2px;
 }
@@ -203,7 +222,6 @@ onUnmounted(() => {
   width: 100%;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
   text-align: left;
   border: 0;
   background: transparent;
@@ -212,20 +230,23 @@ onUnmounted(() => {
   cursor: pointer;
   color: inherit;
 }
+.family-sheet__item > * + * {
+  margin-left: 10px;
+}
 .family-sheet__item:hover,
 .family-sheet__item.is-active {
   background: #efe4d4;
 }
 .family-sheet__name {
   flex: 1;
-  font-size: 14px;
+  font-size: calc(14px * var(--fx-font-scale));
   line-height: 1.45;
   white-space: normal;
   word-break: break-word;
 }
 .family-sheet__count {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: calc(12px * var(--fx-font-scale));
   color: #7a654c;
   background: #fff;
   border-radius: 999px;
