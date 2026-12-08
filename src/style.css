@@ -1,4 +1,8 @@
-:root {
+/**
+ * 用 html:root 盖过 @yingzhixiaoyi/style-base 的 :root { font-family: system-ui }。
+ * 生产构建里 vendor CSS 可能排在本文件之后，同特异度 :root 会被冲掉；html:root 特异度更高。
+ */
+html:root {
   /**
    * 全站字号比例（等比放大用）。
    * 用途：村中长辈阅读，整体略放大；不引入「长辈模式」开关。
