@@ -2,6 +2,10 @@
 
 独立静态族谱站（形态接近 **mobile-tab**：`App.vue` + `AppTabBar`，无 vue-router 底栏路由表）。
 
+## 正式访问地址
+
+线上正式环境：**https://fengxichen.jxzs.workers.dev/**（Cloudflare Workers 托管，详见根目录 `README.md`）。
+
 ## 已对齐
 
 - Vite 基线：`@yingzhixiaoyi/vite-config` 的 `createBaseConfig`（含版本检测）
